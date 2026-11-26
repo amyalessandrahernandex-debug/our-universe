@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Universe ♡</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #21133f, #090817 65%, #03030b);
+  color: white;
+  font-family: Georgia, serif;
+}
+canvas { position: fixed; inset: 0; }
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+.date {
+  letter-spacing: 6px;
+  color: #d9b9ff;
+  font-size: 12px;
+}
+h1 {
+  font-size: clamp(40px, 9vw, 76px);
+  font-weight: normal;
+  margin: 20px 0 8px;
+  text-shadow: 0 0 25px #c58bff;
+}
+.subtitle { color: #d8c7ec; font-style: italic; }
+.heart {
+  font-size: 35px;
+  margin: 25px;
+  animation: pulse 2s infinite;
+}
+button {
+  background: transparent;
+  border: 1px solid #d9b9ff;
+  color: white;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #ffffff20; }
+#message {
+  display: none;
+  max-width: 420px;
+  line-height: 1.8;
+  margin-top: 25px;
+  color: #f0e3ff;
+}
+@keyframes pulse {
+  50% { transform: scale(1.2); text-shadow: 0 0 25px pink; }
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main class="content">
+  <div class="date">11 · 11 · FOREVER</div>
+  <h1>Amy & Michelle</h1>
+  <div class="subtitle">Two souls, one universe.</div>
+  <div class="heart">♡</div>
+  <button onclick="showMessage()">Discover our universe ✨</button>
+  <div id="message">
+    Si el universo es infinito, quiero que sepas
+    que mi cariño por vos también lo es.
+    <br><br>
+    Entre millones de estrellas, mi lugar favorito
+    siempre será donde estés vos.
+    <br><br>
+    Gracias por ser mi bonita. ♡
+  </div>
+</main>
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  stars = Array.from({length: 180}, () => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*1.5+.3,
+    a: Math.random()
+  }));
+}
+function draw() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s => {
+    s.a += (Math.random()-.5)*.08;
+    s.a = Math.max(.2,Math.min(1,s.a));
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,235,255,${s.a})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+resize();
+draw();
+addEventListener("resize",resize);
+
+function showMessage() {
+  const msg = document.getElementById("message");
+  msg.style.display = msg.style.display === "block" ? "none" : "block";
+}
+</script>
+</body>
+</html>
